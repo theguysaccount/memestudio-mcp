@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.theguysaccount/memestudio-mcp",
+  "name": "org.memestudio/memestudio",
   "title": "MemeStudio AI Meme, Tier List & 3x3 Chart MCP",
   "description": "Zero-login MCP server for memestudio.org: 52+ templates, 3x3 charts, and S-A-B-C-F tier lists.",
   "websiteUrl": "https://memestudio.org/mcp",
