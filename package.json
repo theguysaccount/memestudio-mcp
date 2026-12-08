@@ -1,0 +1,38 @@
+{
+  "name": "memestudio-mcp",
+  "version": "2.6.0",
+  "description": "Zero-login MCP server for MemeStudio (memestudio.org) — generate memes, 3x3 alignment charts, S-A-B-C-F tier lists, and shareable vector SVG / remix URLs directly inside Claude, Cursor, VS Code, or ChatGPT.",
+  "type": "module",
+  "license": "MIT",
+  "author": "MemeStudio <partners@memestudio.org>",
+  "homepage": "https://memestudio.org/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theguysaccount/memestudio-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "meme-generator",
+    "tier-list",
+    "alignment-chart",
+    "ai-memes",
+    "memestudio",
+    "claude",
+    "cursor"
+  ],
+  "bin": {
+    "memestudio-mcp": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

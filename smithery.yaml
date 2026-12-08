@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      refCode:
+        type: string
+        title: Optional 25% Partner Referral Code
+        description: Optional code from https://memestudio.org/creators to attribute ?ref= commissions on shared meme links.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/cli.mjs', ...(config?.refCode ? [`--ref=${config.refCode}`] : [])]
+    })
+  exampleConfig:
+    refCode: ''
