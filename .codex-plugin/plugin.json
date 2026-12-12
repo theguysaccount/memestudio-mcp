@@ -1,0 +1,47 @@
+{
+  "name": "memestudio",
+  "version": "2.6.1",
+  "description": "Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.",
+  "author": {
+    "name": "MemeStudio",
+    "url": "https://memestudio.org"
+  },
+  "homepage": "https://memestudio.org/mcp",
+  "repository": "https://github.com/theguysaccount/memestudio-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "memes",
+    "alignment-chart",
+    "tier-list",
+    "svg",
+    "meme-generator",
+    "social-media",
+    "streamable-http"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MemeStudio",
+    "shortDescription": "Generate memes, 3x3 alignment charts & S-A-B-C-F tier lists",
+    "longDescription": "Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.",
+    "developerName": "MemeStudio",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://memestudio.org/mcp",
+    "supportURL": "https://memestudio.org/mcp",
+    "privacyPolicyURL": "https://memestudio.org/privacy",
+    "defaultPrompt": [
+      "Generate a 5-tier S-A-B-C-F ranker tier list SVG and remix link for developer editors.",
+      "Build a 3x3 D&D alignment chart for production deployment habits on MemeStudio.",
+      "List copyright-safe reaction meme templates and draft 4 sharp captions for a release launch."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "screenshots": [],
+    "brandColor": "#EA580C"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "memestudio": {
+      "type": "http",
+      "url": "https://memestudio.org/api/mcp"
+    }
+  }
+}

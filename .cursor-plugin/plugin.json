@@ -1,0 +1,36 @@
+{
+  "name": "memestudio",
+  "displayName": "MemeStudio",
+  "version": "2.6.1",
+  "description": "Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.",
+  "author": {
+    "name": "MemeStudio",
+    "email": "hello@memestudio.org"
+  },
+  "publisher": "theguysaccount",
+  "homepage": "https://memestudio.org/mcp",
+  "repository": "https://github.com/theguysaccount/memestudio-mcp",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "category": "media",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "memes",
+    "alignment-chart",
+    "tier-list",
+    "svg",
+    "meme-generator",
+    "social-media",
+    "streamable-http"
+  ],
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "memes",
+    "alignment-chart",
+    "tier-list"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

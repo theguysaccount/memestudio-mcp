@@ -1,14 +1,30 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "org.memestudio/memestudio",
-  "title": "MemeStudio AI Meme, Tier List & 3x3 Chart MCP",
-  "description": "Zero-login MCP server for memestudio.org: 52+ templates, 3x3 charts, and S-A-B-C-F tier lists.",
+  "name": "io.github.theguysaccount/memestudio",
+  "title": "MemeStudio — AI Memes, 3x3 Alignment Charts & Tier Lists MCP",
+  "description": "Zero-login MCP for 52+ meme templates, 3x3 alignment charts & S-A-B-C-F tier lists with SVG links.",
+  "version": "2.6.1",
   "websiteUrl": "https://memestudio.org/mcp",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/theguysaccount/memestudio-mcp/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/theguysaccount/memestudio-mcp/main/assets/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/theguysaccount/memestudio-mcp",
     "source": "github"
   },
-  "version": "2.6.0",
   "remotes": [
     {
       "type": "streamable-http",
