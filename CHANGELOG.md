@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.0 · 2026-12-18
+
+Preview captions, charts and tier lists for free. $5 buys 25 AI generations. Drafts stay unpublished. Call create_meme_link with publish=true only after the user approves sharing the exact text, template and any supplied handle publicly.
+
 All notable changes to `theguysaccount/memestudio-mcp` are documented in this file.
 
 ## [2.6.1] - 2026-12-12

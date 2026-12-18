@@ -7,15 +7,15 @@
     "url": "https://memestudio.org"
   },
   "metadata": {
-    "description": "Official MemeStudio Claude Code plugin marketplace: Zero-login MCP for 52+ meme templates, 3x3 alignment charts & S-A-B-C-F tier lists with SVG links.",
-    "version": "2.6.1"
+    "description": "Preview captions, charts and tier lists for free. $5 buys 25 AI generations.",
+    "version": "2.7.0"
   },
   "plugins": [
     {
       "name": "memestudio",
       "source": "./",
-      "description": "Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.",
-      "version": "2.6.1",
+      "description": "Preview captions, charts and tier lists for free. $5 buys 25 AI generations.",
+      "version": "2.7.0",
       "author": {
         "name": "MemeStudio",
         "email": "hello@memestudio.org",

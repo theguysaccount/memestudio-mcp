@@ -1,16 +1,30 @@
-# MemeStudio — AI Memes, 3x3 Alignment Charts & Tier Lists MCP
+# MemeStudio MCP
 
 [![theguysaccount/memestudio-mcp MCP server](https://glama.ai/mcp/servers/theguysaccount/memestudio-mcp/badges/score.svg)](https://glama.ai/mcp/servers/theguysaccount/memestudio-mcp) [![skills.sh](https://img.shields.io/badge/skills.sh-memestudio--mcp-111827)](https://skills.sh/theguysaccount/memestudio-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.theguysaccount%2Fmemestudio-2563eb)](https://registry.modelcontextprotocol.io/v0/servers?search=memestudio) [![Validate Manifests & Skills](https://github.com/theguysaccount/memestudio-mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/theguysaccount/memestudio-mcp/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.
+MemeStudio previews captions, alignment charts and tier lists from templates. Paid AI writes custom text.
 
-- **Remote MCP Endpoint:** `https://memestudio.org/api/mcp`
-- **Live Server Info:** `memestudio-mcp` `v2.6.0` (5 verified live tools)
-- **Official MCP Registry:** `io.github.theguysaccount/memestudio`
-- **Website & Documentation:** [https://memestudio.org/mcp](https://memestudio.org/mcp)
-- **Privacy & Security:** [https://memestudio.org/privacy](https://memestudio.org/privacy) · [SECURITY.md](./SECURITY.md)
+Free previews need no key. $5 buys 25 AI credits for this server, with no subscription. Each successful AI request costs one credit. Failed requests are free. A timed-out request may still succeed. Check your balance before retrying.
 
----
+[Review AI credits and recover a key](https://memestudio.org/api/mcp/access) · [Try a free preview](https://memestudio.org/mcp)
+
+After checkout, store your key in your MCP client’s secret settings and configure it to send `Authorization: Bearer <key>`. Keep the key out of chat, tool inputs and URLs. Set `useCredit` to `true` only after the user approves spending one credit on that request.
+
+For the local bridge, store the key in `MEMESTUDIO_MCP_KEY`. The official endpoint is `https://memestudio.org/api/mcp`.
+
+Cloudflare Workers AI processes paid inputs. Submit only material you have permission to share. Use `get_pricing` for terms and your key’s balance or `prepare_checkout` for a checkout link. Neither charges you.
+
+Drafts stay unpublished. Call create_meme_link with publish=true only after the user approves sharing the exact text, template and any supplied handle publicly.
+
+## Tools
+
+- `list_meme_templates` — List MemeStudio templates by category or browse the full collection.
+- `generate_meme_captions` — Preview caption templates for a topic. Paid AI writes custom text. Drafts don’t create public links.
+- `create_meme_link` — Create a public remix only after the user approves sharing the exact text, template and supplied handle publicly.
+- `generate_alignment_chart` — Preview a 3 by 3 alignment chart. Paid AI writes custom text. Drafts don’t create public links.
+- `generate_tier_list` — Preview a tier list. Paid AI writes custom text. Drafts don’t create public links.
+- `get_pricing` — Read the terms and check the balance of a supplied MCP key. This tool is free.
+- `prepare_checkout` — Get a link to review 25 AI credits for $5. Only the user can complete checkout on Stripe.
 
 ## Install as a Plugin or Agent Skill
 
@@ -41,7 +55,7 @@ npx skills add theguysaccount/memestudio-mcp
 
 ## Connect the Remote MCP Server (All Clients)
 
-> **Zero-Auth:** No API key or account signup is required to connect and call tools.
+> Free previews need no key.
 
 ### Claude Code
 ```bash
@@ -209,46 +223,12 @@ Add to `~/.gemini/config/mcp_config.json`:
 
 ---
 
-## Verified Live MCP Tools (5 Tools)
+## Privacy and verification
 
-Documented directly from live `POST https://memestudio.org/api/mcp` JSON-RPC `tools/list` (`memestudio-mcp` v2.6.0):
+Vercel and Cloudflare process requests. Your client and hosting providers may retain network metadata. RSIO records tool counts and errors by broad client category, without inputs or access keys. The MCP handlers don’t save private drafts.
 
-| Tool | Parameters (`*` required) | Description |
-| --- | --- | --- |
-| `list_meme_templates` | `category` | List curated copyright-safe MemeStudio templates across classic, reaction, charts, tiers, and social formats. |
-| `generate_meme_captions` | `topic`*, `tone`, `templateId`, `locale` | Generate 4 punchy, internet-native meme ideas + best matching MemeStudio template IDs for any topic or tweet. |
-| `create_meme_link` | `templateId`*, `title`, `header`, `top`, `bottom`, `ratio`, +4 more | Create a real live shareable & remixable MemeStudio permalink (https://memestudio.org/m/<id>) preloaded with a template and captions. |
-| `generate_alignment_chart` | `topic`*, `tone`, `creatorHandle`, `refCode` | Generate a 9-cell (Lawful Good to Chaotic Evil) 3x3 Alignment Chart using Gemini 2.5 Flash AND publish a live remixable URL + 3x3 vector SVG card + Markdown embed. |
-| `generate_tier_list` | `topic`*, `tone`, `creatorHandle`, `refCode` | Generate a 5-Tier S-A-B-C-F Ranker list via Gemini 2.5 Flash AND publish a live remixable permalink (/m/<id>) + color-coded SVG tier card + Markdown & Discord snippet. |
+Stripe handles checkout. Save each key. Older keys keep their remaining credits. For 30 days after purchase, anyone using this browser profile with the site cookie can recover the latest key for this server. Clearing the cookie disables recovery here.
 
----
+[Tool schemas](https://memestudio.org/.well-known/mcp/server-card.json) · [Registry manifest](https://memestudio.org/server.json) · [Data policy](https://memestudio.org/mcp#privacy)
 
-## Machine Discovery Endpoints
-
-| Standard | Live URL |
-| --- | --- |
-| Streamable HTTP MCP Endpoint | [`https://memestudio.org/api/mcp`](https://memestudio.org/api/mcp) |
-| MCP Server Card | [`https://memestudio.org/.well-known/mcp/server-card.json`](https://memestudio.org/.well-known/mcp/server-card.json) |
-| LLM Documentation | [`https://memestudio.org/llms.txt`](https://memestudio.org/llms.txt) |
-
----
-
-## Security, Privacy & License
-
-- **Security:** See [SECURITY.md](./SECURITY.md) for responsible disclosure and architecture details.
-- **Privacy:** [https://memestudio.org/privacy](https://memestudio.org/privacy)
-- **Changelog:** See [CHANGELOG.md](./CHANGELOG.md)
-- **License:** [MIT](./LICENSE)
-
----
-
-## Live Output Examples (Generated Straight via MCP)
-
-Every call returns a live shareable page (`/m/<id>`), an instant vector SVG card (`/api/m/<id>/card.svg`), a Markdown embed, and a Discord/Slack snippet:
-
-| 5-Tier S-A-B-C-F Ranker (`generate_tier_list`) | 3x3 Alignment Chart (`generate_alignment_chart`) |
-| :---: | :---: |
-| [![AI Coding Agent Tier List](https://memestudio.org/api/m/xct27mu4/card.svg)](https://memestudio.org/m/xct27mu4) | [![Friday Production Deploy Energy](https://memestudio.org/api/m/7qcertsh/card.svg)](https://memestudio.org/m/7qcertsh) |
-| [Vote or Remix in Browser →](https://memestudio.org/m/xct27mu4) | [Vote or Remix in Browser →](https://memestudio.org/m/7qcertsh) |
-
----
+`node bin/cli.mjs --self-test` checks discovery without spending a credit.

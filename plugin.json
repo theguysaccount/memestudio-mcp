@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "memestudio",
-  "version": "2.6.1",
-  "description": "Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.",
+  "version": "2.7.0",
+  "description": "Preview captions, charts and tier lists for free. $5 buys 25 AI generations.",
   "author": {
     "name": "MemeStudio",
     "email": "hello@memestudio.org",

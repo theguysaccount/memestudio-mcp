@@ -1,7 +1,7 @@
 {
   "name": "memestudio",
-  "version": "2.6.1",
-  "description": "Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.",
+  "version": "2.7.0",
+  "description": "Preview captions, charts and tier lists for free. $5 buys 25 AI generations.",
   "author": {
     "name": "MemeStudio",
     "url": "https://memestudio.org"
@@ -24,8 +24,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "MemeStudio",
-    "shortDescription": "Generate memes, 3x3 alignment charts & S-A-B-C-F tier lists",
-    "longDescription": "Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.",
+    "shortDescription": "Free previews and optional AI credits",
+    "longDescription": "MemeStudio previews captions, alignment charts and tier lists from templates. Paid AI writes custom text. Free previews need no key. $5 buys 25 AI credits for this server, with no subscription. Each successful AI request costs one credit. Failed requests are free. A timed-out request may still succeed. Check your balance before retrying.",
     "developerName": "MemeStudio",
     "category": "Productivity",
     "capabilities": [
@@ -35,9 +35,9 @@
     "supportURL": "https://memestudio.org/mcp",
     "privacyPolicyURL": "https://memestudio.org/privacy",
     "defaultPrompt": [
-      "Generate a 5-tier S-A-B-C-F ranker tier list SVG and remix link for developer editors.",
-      "Build a 3x3 D&D alignment chart for production deployment habits on MemeStudio.",
-      "List copyright-safe reaction meme templates and draft 4 sharp captions for a release launch."
+      "Preview a tier list for a weekend project.",
+      "Draft an alignment chart for a conference using free templates.",
+      "List available templates."
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",

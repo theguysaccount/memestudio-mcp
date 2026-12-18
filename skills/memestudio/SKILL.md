@@ -1,50 +1,31 @@
 ---
 name: memestudio
-description: >-
-  Zero-login Streamable HTTP MCP server for MemeStudio (memestudio.org): list 52+ copyright-safe templates, generate sharp meme captions, create shareable remix permalinks (/m/<id>), and build 9-cell 3x3 alignment charts and 5-tier S-A-B-C-F rankers with vector SVG cards.
+description: "Preview captions, charts and tier lists for free. $5 buys 25 AI generations."
 license: MIT
-compatibility: Streamable HTTP MCP client (https://memestudio.org/api/mcp)
-metadata:
-  author: MemeStudio
-  version: "2.6.1"
-  homepage: https://memestudio.org/mcp
-  repository: https://github.com/theguysaccount/memestudio-mcp
 ---
 
-# MemeStudio MCP Server (`memestudio-mcp` v2.6.0)
+# MemeStudio MCP
 
-Use this skill whenever the user needs capabilities provided by **MemeStudio** via its live Streamable HTTP Model Context Protocol (MCP) server.
+Connect to `https://memestudio.org/api/mcp` using Streamable HTTP. Call `tools/list` for current schemas.
 
-## 1. Connect the Remote MCP Server
+MemeStudio previews captions, alignment charts and tier lists from templates. Paid AI writes custom text.
 
-- **Streamable HTTP Endpoint:** `https://memestudio.org/api/mcp`
-- **Website / Docs:** https://memestudio.org/mcp
-- **Official MCP Registry ID:** `io.github.theguysaccount/memestudio`
+Free previews need no key. $5 buys 25 AI credits for this server, with no subscription. Each successful AI request costs one credit. Failed requests are free. A timed-out request may still succeed. Check your balance before retrying.
 
-Authentication: **Zero-auth** (no API key or account required).
+[Review AI credits and recover a key](https://memestudio.org/api/mcp/access) · [Try a free preview](https://memestudio.org/mcp)
 
-```bash
-claude mcp add --transport http memestudio https://memestudio.org/api/mcp
-```
+After checkout, store your key in your MCP client’s secret settings and configure it to send `Authorization: Bearer <key>`. Keep the key out of chat, tool inputs and URLs. Set `useCredit` to `true` only after the user approves spending one credit on that request.
 
-## 2. Live MCP Tools (5 Verified Tools)
+For the local bridge, store the key in `MEMESTUDIO_MCP_KEY`. The official endpoint is `https://memestudio.org/api/mcp`.
 
-| Tool | Parameters (`*` required) | Description |
-| --- | --- | --- |
-| `list_meme_templates` | `category` | List curated copyright-safe MemeStudio templates across classic, reaction, charts, tiers, and social formats. |
-| `generate_meme_captions` | `topic`*, `tone`, `templateId`, `locale` | Generate 4 punchy, internet-native meme ideas + best matching MemeStudio template IDs for any topic or tweet. |
-| `create_meme_link` | `templateId`*, `title`, `header`, `top`, `bottom`, `ratio`, +4 more | Create a real live shareable & remixable MemeStudio permalink (https://memestudio.org/m/<id>) preloaded with a template and captions. |
-| `generate_alignment_chart` | `topic`*, `tone`, `creatorHandle`, `refCode` | Generate a 9-cell (Lawful Good to Chaotic Evil) 3x3 Alignment Chart using Gemini 2.5 Flash AND publish a live remixable URL + 3x3 vector SVG card + Markdown embed. |
-| `generate_tier_list` | `topic`*, `tone`, `creatorHandle`, `refCode` | Generate a 5-Tier S-A-B-C-F Ranker list via Gemini 2.5 Flash AND publish a live remixable permalink (/m/<id>) + color-coded SVG tier card + Markdown & Discord snippet. |
+Cloudflare Workers AI processes paid inputs. Submit only material you have permission to share. Use `get_pricing` for terms and your key’s balance or `prepare_checkout` for a checkout link. Neither charges you.
 
-## 3. Recommended Workflows
+Drafts stay unpublished. Call create_meme_link with publish=true only after the user approves sharing the exact text, template and any supplied handle publicly.
 
-1. Generate a 5-tier S-A-B-C-F ranker tier list SVG and remix link for developer editors.
-2. Build a 3x3 D&D alignment chart for production deployment habits on MemeStudio.
-3. List copyright-safe reaction meme templates and draft 4 sharp captions for a release launch.
-
-## 4. Guardrails
-
-- Call the live MCP tools directly rather than guessing or fabricating responses.
-- Verify required parameters against the live tool schema before invoking state-changing tools.
-- For full endpoint details and privacy/security terms, consult https://memestudio.org/mcp and https://memestudio.org/privacy.
+- `list_meme_templates` — List MemeStudio templates by category or browse the full collection.
+- `generate_meme_captions` — Preview caption templates for a topic. Paid AI writes custom text. Drafts don’t create public links.
+- `create_meme_link` — Create a public remix only after the user approves sharing the exact text, template and supplied handle publicly.
+- `generate_alignment_chart` — Preview a 3 by 3 alignment chart. Paid AI writes custom text. Drafts don’t create public links.
+- `generate_tier_list` — Preview a tier list. Paid AI writes custom text. Drafts don’t create public links.
+- `get_pricing` — Read the terms and check the balance of a supplied MCP key. This tool is free.
+- `prepare_checkout` — Get a link to review 25 AI credits for $5. Only the user can complete checkout on Stripe.

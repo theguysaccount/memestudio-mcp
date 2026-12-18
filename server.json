@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.theguysaccount/memestudio",
-  "title": "MemeStudio — AI Memes, 3x3 Alignment Charts & Tier Lists MCP",
-  "description": "Zero-login MCP for 52+ meme templates, 3x3 alignment charts & S-A-B-C-F tier lists with SVG links.",
-  "version": "2.6.1",
+  "title": "MemeStudio MCP",
+  "description": "Preview captions, charts and tier lists for free. $5 buys 25 AI generations.",
+  "version": "2.7.0",
   "websiteUrl": "https://memestudio.org/mcp",
   "icons": [
     {

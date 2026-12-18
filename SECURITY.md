@@ -9,8 +9,12 @@ If you discover a security vulnerability in MemeStudio (`https://memestudio.org/
 
 Please include reproduction steps, affected endpoint or file path, and potential impact. We acknowledge reports within 48 hours and coordinate disclosure once a fix is verified.
 
-## Security Architecture
+## MCP access
 
-- **Declarative remote MCP manifests:** This repository publishes declarative manifests (`server.json`, `.mcp.json`, `mcp.json`, plugin manifests, and Markdown Agent Skills) pointing to `https://memestudio.org/api/mcp`.
-- **Zero-auth public MCP endpoint:** Read and tool calls on this endpoint do not require an API key or account credentials.
-- **Privacy Policy:** [https://memestudio.org/privacy](https://memestudio.org/privacy)
+After checkout, store your key in your MCP client’s secret settings and configure it to send `Authorization: Bearer <key>`. Keep the key out of chat, tool inputs and URLs. Set `useCredit` to `true` only after the user approves spending one credit on that request.
+
+Vercel and Cloudflare process requests. Your client and hosting providers may retain network metadata. RSIO records tool counts and errors by broad client category, without inputs or access keys. The MCP handlers don’t save private drafts.
+
+Drafts stay unpublished. Call create_meme_link with publish=true only after the user approves sharing the exact text, template and any supplied handle publicly.
+
+Stripe handles checkout. Save each key. Older keys keep their remaining credits. For 30 days after purchase, anyone using this browser profile with the site cookie can recover the latest key for this server. Clearing the cookie disables recovery here.
